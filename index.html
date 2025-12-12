@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calisthenics No Equipment</title>
+    <style>
+        :root { --bg: #ffffff; --text: #000000; --accent: #eeeeee; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); margin: 0; display: flex; flex-direction: column; align-items: center; min-height: 100-vh; }
+        header { padding: 40px 20px; text-align: center; border-bottom: 2px solid var(--text); width: 100%; }
+        .logo { font-size: 2rem; font-weight: 900; text-transform: uppercase; letter-spacing: -1px; }
+        .container { padding: 20px; max-width: 500px; width: 100%; }
+        .hidden { display: none; }
+        button { background: var(--text); color: var(--bg); border: none; padding: 15px 25px; font-weight: bold; border-radius: 8px; width: 100%; margin-bottom: 15px; cursor: pointer; text-transform: uppercase; }
+        .card { border: 2px solid var(--text); padding: 20px; margin-bottom: 20px; border-radius: 12px; }
+        .animation-box { width: 100%; height: 150px; background: var(--accent); border: 2px dashed #000; margin: 15px 0; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        .stick-man { width: 40px; height: 10px; background: #000; position: relative; animation: move 1.5s infinite ease-in-out; }
+        @keyframes move { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(40px); } }
+        h2 { margin-top: 0; }
+        .back-btn { background: none; color: #000; border: 1px solid #000; margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">Calisthenics<br>No Equipment</div>
+</header>
+
+<div class="container" id="app">
+    <div id="onboarding">
+        <h2>Select your vibe:</h2>
+        <button onclick="showWorkouts('full')">Full Body Burn 🔥</button>
+        <button onclick="showWorkouts('split')">Split Focus 🎯</button>
+    </div>
+
+    <div id="workout-list" class="hidden">
+        <h2 id="workout-title">Your Plan</h2>
+        <div id="exercises-container"></div>
+        <button class="back-btn" onclick="goHome()">Go Back</button>
+    </div>
+</div>
+
+<script>
+    const data = {
+        full: [
+            { name: "Push-ups", reps: "3x10", how: "Keep back straight, chest to floor.", note: "Foundation" },
+            { name: "Bodyweight Squats", reps: "3x15", how: "Sit back on heels, chest up.", note: "Legs" },
+            { name: "Plank", reps: "3x45s", how: "Tight core, don't sag your hips.", note: "Core" }
+        ],
+        split: [
+            { name: "Pike Push-ups", reps: "3x8", how: "Hips high, head towards floor.", note: "Shoulders/Upper Body" },
+            { name: "Lunges", reps: "3x12/leg", how: "Big step forward, drop back knee.", note: "Lower Body" },
+            { name: "Leg Raises", reps: "3x10", how: "Lying down, lift legs straight up.", note: "Core" }
+        ]
+    };
+
+    function showWorkouts(type) {
+        document.getElementById('onboarding').classList.add('hidden');
+        document.getElementById('workout-list').classList.remove('hidden');
+        
+        const container = document.getElementById('exercises-container');
+        container.innerHTML = '';
+        document.getElementById('workout-title').innerText = type === 'full' ? 'Full Body Routine' : 'Split Routine';
+
+        data[type].forEach(ex => {
+            container.innerHTML += `
+                <div class="card">
+                    <h3>${ex.name} (${ex.reps})</h3>
+                    <p><strong>Goal:</strong> ${ex.note}</p>
+                    <div class="animation-box"><div class="stick-man"></div></div>
+                    <p>${ex.how}</p>
+                </div>
+            `;
+        });
+    }
+
+    function goHome() {
+        document.getElementById('onboarding').classList.remove('hidden');
+        document.getElementById('workout-list').classList.add('hidden');
+    }
+</script>
+
+</body>
+</html>
